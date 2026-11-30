@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+
+  # ChromaDB - Vector database for semantic email search
+  chromadb:
+    image: chromadb/chroma:latest
+    container_name: hermes-chromadb
+    ports:
+      - "8001:8000"
+    volumes:
+      - hermes-chroma-data:/chroma/chroma
+    environment:
+      - IS_PERSISTENT=TRUE
+
+volumes:
+  hermes-chroma-data:

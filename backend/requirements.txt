@@ -1,0 +1,34 @@
+# FastAPI - Web framework
+fastapi
+uvicorn
+
+# Microsoft Graph API - Outlook integration
+msal
+requests
+
+# LLM - Ollama local model
+ollama
+
+# Vector Database - Semantic search
+chromadb
+
+# Data validation
+pydantic
+pydantic-settings
+
+# Environment variables
+python-dotenv
+
+# Async support
+httpx
+anyio
+
+# Database - SQLite via SQLAlchemy
+sqlalchemy
+
+# Date/time utilities
+python-dateutil
+
+# Development
+pytest
+pytest-asyncio
