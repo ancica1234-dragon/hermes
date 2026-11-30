@@ -113,6 +113,57 @@ See env.example for all required variables. Key ones include:
 
 ---
 
+
+---
+
+## Logging In
+
+Hermes uses Microsoft Device Code Flow to authenticate with your Outlook/email account.
+No password is ever stored by the app.
+
+### How to log in
+
+1. Start the app with ./start.sh
+2. Open http://localhost:5173 in your browser
+3. Click **Connect with Microsoft**
+4. A code will appear on screen (e.g. MDSPQM64)
+5. Go to https://www.microsoft.com/link in your browser
+6. Enter the code and sign in with your Microsoft account
+7. You will be redirected to your inbox automatically
+
+---
+
+### Supported Account Types
+
+| Account Type | Supported | Notes |
+|---|---|---|
+| SAIC work account (ana.k.bulloch@saic.com) | Yes | Works out of the box |
+| Personal Hotmail/Outlook (e.g. ancica1234@hotmail.com) | Requires setup | See below |
+| Gmail | Not supported | Microsoft Graph API only works with Microsoft accounts |
+
+---
+
+### Using a Personal Hotmail or Outlook Account
+
+To use a personal Microsoft account (e.g. ancica1234@hotmail.com) you need to register
+a free Azure app. This takes about 2 minutes:
+
+1. Go to https://portal.azure.com and sign in with your personal Microsoft account
+2. Search for App registrations in the top search bar
+3. Click New registration
+4. Fill in:
+   - Name: Hermes
+   - Supported account types: Personal Microsoft accounts only
+   - Redirect URI: leave blank
+5. Click Register
+6. Copy the Application (client) ID from the overview page
+7. Open backend/routers/auth.py and replace the MICROSOFT_CLIENT_ID value with your new client ID
+8. Also change the authority to: https://login.microsoftonline.com/consumers
+9. Restart the app with ./start.sh
+
+Note: Azure app registration cannot be done from a managed/corporate computer (e.g. SAIC).
+Use a personal computer to complete this setup.
+
 ## License
 
 MIT License
