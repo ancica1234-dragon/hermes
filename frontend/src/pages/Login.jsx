@@ -110,7 +110,7 @@ export default function Login({ onLogin }) {
               <p className="text-muted text-center mb-4" style={{ fontSize: '0.88rem', lineHeight: '1.6' }}>
                 Hermes will connect to your Outlook account.
                 <br />
-                Works with <strong>MFA</strong> and enterprise accounts like SAIC.
+                Connect your email account to get started.
               </p>
               <button
                 className="btn btn-lg w-100 fw-semibold"
@@ -118,7 +118,28 @@ export default function Login({ onLogin }) {
                 onClick={handleStart}
               >
                 <i className="bi bi-microsoft me-2"></i>Connect with Microsoft
+                <div style={{ fontSize: "0.7rem", fontWeight: "normal", opacity: 0.8 }}>Outlook, Hotmail, SAIC work accounts</div>
               </button>
+
+              <div className="d-flex align-items-center my-3">
+                <hr style={{ flex: 1 }} />
+                <span className="px-2 text-muted" style={{ fontSize: "0.8rem" }}>or</span>
+                <hr style={{ flex: 1 }} />
+              </div>
+              <button
+                className="btn btn-lg w-100 fw-semibold"
+                style={{ backgroundColor: "white", color: "#444", border: "1px solid #ddd", borderRadius: "10px" }}
+                onClick={() => window.location.href = "http://localhost:8000/auth/google/login"}
+              >
+                <span style={{ marginRight: "8px", fontWeight: "bold", color: "#4285F4" }}>G</span>
+                Connect with Google
+                <div style={{ fontSize: "0.7rem", fontWeight: "normal", color: "#888" }}>Gmail accounts - requires one-time setup, see README</div>
+              </button>
+              <div className="text-center mt-2">
+                <small className="text-muted" style={{ fontSize: "0.75rem" }}>
+                  <a href="https://github.com/ancica1234-dragon/hermes#gmail-setup" target="_blank" rel="noreferrer">How to set up Gmail login</a>
+                </small>
+              </div>
             </div>
           )}
 

@@ -122,9 +122,10 @@ async def health_check():
 # ------------------------------------------------------------
 # Routers
 # ------------------------------------------------------------
-from backend.routers import emails, auth, analysis
+from backend.routers import emails, auth, analysis, auth_google
 from backend.routers import search
 app.include_router(auth.router,     prefix="/auth",     tags=["Authentication"])
 app.include_router(emails.router,   prefix="/emails",   tags=["Emails"])
 app.include_router(analysis.router, prefix="/analysis", tags=["Analysis"])
 app.include_router(search.router,   prefix="/search",   tags=["Search"])
+app.include_router(auth_google.router, prefix="/auth/google", tags=["Google Auth"])

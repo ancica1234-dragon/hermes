@@ -16,7 +16,7 @@ router = APIRouter()
 # Microsoft's well-known public client ID
 # This is the Microsoft Office public app — it already has Mail.Read permission
 # and works with any Microsoft/Office365 account without registration
-MICROSOFT_CLIENT_ID = "d3590ed6-52b3-4102-aeff-aad2292ab01c"
+MICROSOFT_CLIENT_ID = "9ba1a5c7-f17a-43db-8a94-9b8c3a2c0a56"
 SCOPES = [
     "https://graph.microsoft.com/Mail.Read",
     "https://graph.microsoft.com/Mail.ReadWrite"
@@ -35,7 +35,7 @@ def _get_msal_app():
     if _msal_app is None:
         _msal_app = msal.PublicClientApplication(
             client_id=MICROSOFT_CLIENT_ID,
-            authority="https://login.microsoftonline.com/728ac41d-52a3-4e8c-b431-b300a7a7ee8b"
+            authority="https://login.microsoftonline.com/consumers"
         )
     return _msal_app
 
